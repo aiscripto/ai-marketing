@@ -713,8 +713,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 /* ───────────────────────── Authentication ───────────────────────── */
 .auth-page { background: transparent; }
 .auth-side { overflow: hidden; border-right: 0; background: var(--grad-hero); color: #fff; }
-.auth-side .brand-logo-light { filter: brightness(0) invert(1); mix-blend-mode: normal; }
-.auth-side .brand-words small, .auth-side-foot { color: rgb(255 255 255 / 75%); }
+.auth-side .brand-logo-light { display: none; }
+.auth-side .brand-logo-dark { display: block; }
+.auth-side-foot { color: rgb(255 255 255 / 75%); }
 .auth-rule { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #ffe6b8, #e8b6ff); }
 .auth-side-content { position: relative; z-index: 1; }
 .auth-side-content h1 { font-weight: 800; }

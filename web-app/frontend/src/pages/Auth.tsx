@@ -75,7 +75,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         <AgentOrb className="auth-art-orb float-fast" size={96} hue="indigo" />
         <ChatBubbles className="auth-art-chat float-medium" size={92} />
       </div>
-      <span className="auth-side-foot">AIScripto · AI Marketing Suite</span>
+      <span className="auth-side-foot">AIScripto</span>
     </aside>
     <section className="auth-main">
       <BrandLogo className="auth-main-brand" />

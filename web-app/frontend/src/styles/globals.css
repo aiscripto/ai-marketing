@@ -792,15 +792,15 @@ code, pre, .log-level, .tool-source, .execution-log-row, .masked-key { font-fami
 
 /* Shared brand and navigation */
 .brand-lockup { gap: 8px; }
-.brand-image { display: block; flex: 0 0 auto; width: 148px; height: 40px; overflow: hidden; }
+.brand-image { display: block; flex: 0 0 auto; width: auto; height: 38px; overflow: hidden; }
 .brand-logo { display: block; width: auto; height: 38px; max-width: none; }
-.brand-logo-light { mix-blend-mode: multiply; }
+.brand-logo-light { display: block; }
 .brand-logo-dark { display: none; }
 :root.dark .brand-logo-light { display: none; }
 :root.dark .brand-logo-dark { display: block; }
-.brand-words small { margin: 0; white-space: nowrap; }
 .is-collapsed .brand-lockup { gap: 0; }
-.is-collapsed .brand-image { width: 32px; }
+.is-collapsed .brand-image { width: 31px; }
+:root.dark .is-collapsed .brand-image { width: 35px; }
 
 @media (max-width: 680px) {
   .auth-main-brand { display: flex; justify-content: center; margin-bottom: 30px; }
