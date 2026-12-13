@@ -131,3 +131,8 @@ ffmpeg -ss <trim> -i output/raw/walkthrough.webm -i output/mix.wav -map 0:v -map
 - The video opens on a branded poster frame (headline + 58/100 score) that cuts into an AIScripto logo sting (`studio/card.html?scene=open`).
 - Every screen change uses a purple wipe that carries the AIScripto logo (`studio/overlay.js`).
 - `scripts/thumbnails.mjs` renders three thumbnail designs to `output/thumbnails/` (1920x1080 and 1280x720). Thumbnail 1 is embedded as the MP4 cover art by `assemble.py`.
+
+## Social media assets
+
+- `scripts/covers.mjs` renders `output/covers/cover-16x9.jpg`, `cover-4x5.jpg` and `cover-9x16.jpg` (logo, headline, app mockup, score) plus the vertical video frame.
+- `scripts/social_cuts.py` makes `output/social/demo-full-9x16.mp4` (full video on a branded vertical frame) and a 61-second `teaser-16x9.mp4` / `teaser-9x16.mp4` for platforms with shorter limits (X free accounts, YouTube Shorts, Reels).
