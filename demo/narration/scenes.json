@@ -1,0 +1,179 @@
+{
+  "voice": "af_heart:0.7,af_bella:0.3",
+  "speed": 1.0,
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "card",
+      "label": "Hook",
+      "lowerThird": null,
+      "voiceover": [
+        "Right now, someone in your town is searching for exactly what you sell.",
+        "The question is, are they finding you, or your competitor?",
+        "And when they land on your website, are they calling, or leaving?"
+      ]
+    },
+    {
+      "id": "intro",
+      "kind": "card",
+      "label": "Solution intro",
+      "voiceover": [
+        "Meet AI Marketing Suite, by AIScripto.",
+        "Five AI marketing specialists that audit your website, size up your competitors, and hand you a clear plan to win more customers.",
+        "In minutes, not weeks."
+      ],
+      "say": {
+        "Meet AI Marketing Suite, by AIScripto.": "Meet A.I. Marketing Suite, by A.I. Scripto."
+      }
+    },
+    {
+      "id": "dashboard",
+      "kind": "app",
+      "label": "Command center",
+      "lowerThird": ["Your marketing command center", "Every client, audit and report in one place"],
+      "voiceover": [
+        "This is your command center.",
+        "Every client, every audit, and every report, in one place.",
+        "This agency runs marketing for eight local businesses across the U.S., from a Denver heating company to an Austin dental practice."
+      ]
+    },
+    {
+      "id": "start-audit",
+      "kind": "app",
+      "label": "Feature 1",
+      "lowerThird": ["Feature 1 · Five-agent website audit", "One click, five AI specialists"],
+      "voiceover": [
+        "Let's audit Peak Comfort Heating and Air in Denver.",
+        "Pick the project, and the website and competitors fill in for you.",
+        "Then, one click."
+      ]
+    },
+    {
+      "id": "live-audit",
+      "kind": "app",
+      "label": "Feature 1 live",
+      "lowerThird": ["Watch the AI work, live", "Content · Conversion · Competitors · SEO · Brand"],
+      "voiceover": [
+        "Now five AI specialists go to work at the same time.",
+        "They read every page, test the phone buttons and forms on mobile, check what Google sees, and compare your offers with the competition.",
+        "All of it, live, right in front of you."
+      ]
+    },
+    {
+      "id": "scorecard",
+      "kind": "app",
+      "label": "Feature 2",
+      "lowerThird": ["Feature 2 · One clear score", "Weighted across six marketing categories"],
+      "voiceover": [
+        "A few minutes later, you get one clear score out of one hundred, and exactly where you're losing customers.",
+        "Like this. Mobile visitors can't tap to call.",
+        "For a company that lives on emergency calls, that one fix can mean more booked jobs this month."
+      ]
+    },
+    {
+      "id": "fixes",
+      "kind": "app",
+      "label": "Feature 2 plan",
+      "lowerThird": ["Prioritized action plan", "Know exactly what to fix first"],
+      "voiceover": [
+        "Every recommendation is ranked by priority, so you always know what to fix first, and what can wait."
+      ]
+    },
+    {
+      "id": "report",
+      "kind": "app",
+      "label": "Feature 3",
+      "lowerThird": ["Feature 3 · Client-ready reports", "Branded PDF in one click"],
+      "voiceover": [
+        "Need to share it with your team, or your boss?",
+        "One click turns it into a polished, branded report, ready to download as a PDF."
+      ]
+    },
+    {
+      "id": "seo",
+      "kind": "app",
+      "label": "Feature 4",
+      "lowerThird": ["Feature 4 · Local SEO opportunities", "The searches your customers actually type"],
+      "voiceover": [
+        "The local SEO report shows the searches your customers actually type, like furnace repair Denver.",
+        "Plus the quick wins that move you up in Google."
+      ]
+    },
+    {
+      "id": "competitors",
+      "kind": "app",
+      "label": "Feature 5",
+      "lowerThird": ["Feature 5 · Competitor intelligence", "See exactly where you can win"],
+      "voiceover": [
+        "Competitor intelligence lines you up, side by side, against the businesses you're losing to.",
+        "And it shows you exactly where you can win."
+      ]
+    },
+    {
+      "id": "content",
+      "kind": "app",
+      "label": "Feature 6",
+      "lowerThird": ["Feature 6 · 30-day content calendar", "Written in your brand voice"],
+      "voiceover": [
+        "Then it creates the marketing for you.",
+        "A full month of social media posts, written in your brand voice, and ready to edit."
+      ]
+    },
+    {
+      "id": "emails",
+      "kind": "app",
+      "label": "Feature 7",
+      "lowerThird": ["Feature 7 · Email campaigns", "Turn one-time buyers into repeat customers"],
+      "voiceover": [
+        "Plus email campaigns that turn one-time buyers into loyal, repeat customers."
+      ]
+    },
+    {
+      "id": "tools",
+      "kind": "app",
+      "label": "All tools",
+      "lowerThird": ["15 AI marketing workflows", "Ads · Landing pages · Launches · Proposals"],
+      "voiceover": [
+        "And that's just the start.",
+        "Fifteen marketing tools, including ad campaigns, landing page reviews, launch plans, and client proposals."
+      ]
+    },
+    {
+      "id": "use-cases",
+      "kind": "card",
+      "label": "Industry use cases",
+      "voiceover": [
+        "It works for almost any local business.",
+        "Dentists filling their schedules. Restaurants booking more tables. Realtors finding sellers.",
+        "Law firms winning more cases. And gyms, vet clinics, and online stores growing every month."
+      ]
+    },
+    {
+      "id": "results",
+      "kind": "card",
+      "label": "Results and benefits",
+      "voiceover": [
+        "No more guessing. No more waiting weeks for an expensive audit.",
+        "You get clear answers, a step-by-step plan, and marketing that's ready to go.",
+        "So you can get back to running your business."
+      ]
+    },
+    {
+      "id": "cta",
+      "kind": "card",
+      "label": "Call to action",
+      "voiceover": [
+        "Want to know what's holding your website back?",
+        "Book a free fifteen-minute marketing audit call.",
+        "We'll run your website live, and show you your first three quick wins.",
+        "Visit AIScripto dot com today."
+      ],
+      "say": {
+        "Visit AIScripto dot com today.": "Visit A.I. Scripto dot com, today."
+      },
+      "captions": {
+        "Visit AIScripto dot com today.": "Visit aiscripto.com today."
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Marketing Suite · demo card</title>
+<style>
+  @font-face { font-family: 'Jakarta'; src: url('/studio/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+  :root { --primary: #633BFA; --deep: #3510B8; --electric: #7B35FF; --lavender: #C7A8FF; --pink: #E8B6FF; --ink: #0E0B24; --green: #34D399; --rose: #FB7185; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); color: #fff; font-family: 'Jakarta', 'Inter', sans-serif; }
+  .bg { position: fixed; inset: 0; overflow: hidden; }
+  .blob { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; filter: blur(140px); opacity: .55; animation: drift 16s ease-in-out infinite alternate; }
+  .b1 { background: var(--primary); left: -300px; top: -400px; }
+  .b2 { background: var(--electric); right: -350px; bottom: -500px; animation-delay: -5s; }
+  .b3 { background: #E040A0; width: 700px; height: 700px; left: 55%; top: 10%; opacity: .25; animation-delay: -9s; }
+  @keyframes drift { to { transform: translate(140px, 90px) scale(1.15); } }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 75%); }
+  .stage { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; place-items: center; text-align: center; }
+  .layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 0 160px; }
+  h1 { font-size: 104px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
+  h2 { font-size: 72px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
+  .eyebrow { font-size: 26px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--lavender); }
+  .grad { background: linear-gradient(92deg, #fff 0%, var(--pink) 45%, var(--lavender) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hot { background: linear-gradient(92deg, #FFB4E6, #C7A8FF 60%, #8EC5FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .muted { color: rgb(255 255 255 / 70%); }
+  /* reveal system: elements with data-beat appear at their sentence; data-out hides them */
+  [data-beat] { opacity: 0; transform: translateY(40px) scale(.98); filter: blur(10px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), filter .7s; }
+  [data-beat].in { opacity: 1; transform: none; filter: none; }
+  [data-beat].out { opacity: 0; transform: translateY(-40px) scale(.98); filter: blur(12px); }
+  .word { display: inline-block; opacity: 0; transform: translateY(60%) rotate(4deg); transition: all .6s cubic-bezier(.2,.9,.2,1.2); }
+  .in .word { opacity: 1; transform: none; }
+  .glass { background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 16%); border-radius: 28px; backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgb(0 0 0 / 35%), inset 0 1px 0 rgb(255 255 255 / 20%); }
+  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.12em; }
+
+  /* hook */
+  .search { width: 1100px; height: 112px; border-radius: 60px; display: flex; align-items: center; gap: 26px; padding: 0 44px; font-size: 44px; font-weight: 600; text-align: left; }
+  .search .i { color: var(--lavender); font-size: 46px; }
+  .caret { display: inline-block; width: 4px; height: 52px; background: #fff; margin-left: 4px; animation: blink 1s steps(1) infinite; vertical-align: middle; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .results { display: flex; gap: 36px; }
+  .result { width: 560px; padding: 34px 40px; text-align: left; }
+  .result small { display: block; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+  .result strong { font-size: 40px; display: block; }
+  .result span { font-size: 26px; color: rgb(255 255 255 / 75%); }
+  .result.win { border-color: rgb(52 211 153 / 60%); box-shadow: 0 0 80px rgb(52 211 153 / 25%); }
+  .result.win small { color: var(--green); }
+  .result.lose { opacity: .65; }
+  .result.lose small { color: var(--rose); }
+  .duo { display: flex; gap: 60px; font-size: 40px; font-weight: 700; }
+  .duo .pill { padding: 26px 46px; border-radius: 80px; display: flex; gap: 18px; align-items: center; }
+  .duo .call { background: rgb(52 211 153 / 18%); color: #A7F3D0; border: 2px solid rgb(52 211 153 / 50%); }
+  .duo .leave { background: rgb(251 113 133 / 16%); color: #FECDD3; border: 2px solid rgb(251 113 133 / 45%); }
+
+  /* intro */
+  .logo { height: 120px; filter: drop-shadow(0 10px 40px rgb(123 53 255 / 60%)); }
+  .agents { display: flex; gap: 22px; }
+  .agent { padding: 20px 30px; border-radius: 22px; font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+  .agent i { width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: 0 0 18px var(--green); }
+  .strike { position: relative; color: rgb(255 255 255 / 55%); }
+  .strike::after { content: ''; position: absolute; left: -4%; right: -4%; top: 54%; height: 10px; border-radius: 10px; background: var(--rose); transform: scaleX(0); transform-origin: left; transition: transform .6s .5s cubic-bezier(.2,.8,.2,1); }
+  .in .strike::after { transform: scaleX(1); }
+
+  /* use cases */
+  .tiles { display: grid; grid-template-columns: repeat(4, 360px); gap: 28px; }
+  .tile { padding: 34px 30px; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+  .tile .ic { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; font-size: 40px; background: linear-gradient(135deg, var(--primary), var(--electric)); box-shadow: 0 14px 40px rgb(99 59 250 / 55%); margin-bottom: 10px; }
+  .tile strong { font-size: 32px; }
+  .tile span { font-size: 24px; color: var(--pink); font-weight: 700; }
+  .tile small { font-size: 20px; color: rgb(255 255 255 / 60%); display: flex; gap: 8px; align-items: center; }
+
+  /* results */
+  .checks { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+  .check { display: flex; align-items: center; gap: 26px; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; }
+  .check .ic { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: rgb(52 211 153 / 18%); color: var(--green); font-size: 42px; border: 2px solid rgb(52 211 153 / 50%); }
+  .nos { display: flex; gap: 30px; }
+  .no { padding: 22px 38px; border-radius: 60px; font-size: 40px; font-weight: 700; background: rgb(251 113 133 / 12%); border: 2px solid rgb(251 113 133 / 40%); color: #FECDD3; display: flex; gap: 14px; align-items: center; }
+
+  /* cta */
+  .cta-card { padding: 64px 90px; display: flex; flex-direction: column; gap: 34px; align-items: center; }
+  .button { font-size: 44px; font-weight: 800; padding: 30px 64px; border-radius: 80px; background: linear-gradient(92deg, #7B35FF, #633BFA 50%, #C04CF0); box-shadow: 0 20px 60px rgb(123 53 255 / 60%), inset 0 1px 0 rgb(255 255 255 / 40%); display: inline-flex; gap: 18px; align-items: center; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.05); box-shadow: 0 26px 90px rgb(192 76 240 / 75%), inset 0 1px 0 rgb(255 255 255 / 40%); } }
+  .perks { display: flex; gap: 40px; font-size: 30px; font-weight: 600; color: rgb(255 255 255 / 85%); }
+  .perks span { display: flex; gap: 12px; align-items: center; }
+  .perks .i { color: var(--green); }
+  .url { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div></div>
+<div class="stage" id="stage"></div>
+<script src="/studio/icons.js"></script>
+<script>
+const icon = (name) => `<svg class="i" viewBox="0 0 24 24">${ICONS[name] || ''}</svg>`
+const words = (text) => text.split(' ').map((w, i) => `<span class="word" style="transition-delay:${i * 70}ms">${w}</span>`).join(' ')
+
+const scenes = {
+  hook: `
+    <div class="layer" data-beat="0" data-out="1">
+      <div class="eyebrow">Right now, near you</div>
+      <h1>${words('Someone is searching for')}<br><span class="hot">${words('exactly what you sell.')}</span></h1>
+      <div class="search glass">${icon('search')}<span id="typed"></span><span class="caret"></span></div>
+    </div>
+    <div class="layer" data-beat="1" data-out="2">
+      <h1>${words('Are they finding')} <span class="hot">${words('you…')}</span><br>${words('or your competitor?')}</h1>
+      <div class="results">
+        <div class="result glass win"><small>#1 on Google</small><strong>Your competitor</strong><span>★★★★★ · Call now · Book online</span></div>
+        <div class="result glass lose"><small>Page 2</small><strong>Your business</strong><span>Hard to find · No clear next step</span></div>
+      </div>
+    </div>
+    <div class="layer" data-beat="2">
+      <h1>${words('When they land on your site…')}</h1>
+      <div class="duo"><div class="pill call">${icon('phone')} Are they calling?</div><div class="pill leave">${icon('x')} Or leaving?</div></div>
+    </div>`,
+  intro: `
+    <div class="layer" data-beat="0" data-out="2">
+      <img class="logo" src="/brand/aiscripto-dark.png" alt="AIScripto">
+      <h1 class="grad">${words('AI Marketing Suite')}</h1>
+      <div class="eyebrow">by AIScripto</div>
+      <div class="agents" data-beat="1">
+        ${['Content', 'Conversion', 'Competitors', 'Technical SEO', 'Brand & Growth'].map((a, i) => `<div class="agent glass" style="transition-delay:${i * 120}ms"><i></i>${a}</div>`).join('')}
+      </div>
+    </div>
+    <div class="layer" data-beat="2">
+      <h1>${words('In')} <span class="hot">${words('minutes,')}</span></h1>
+      <h1><span class="strike">not weeks.</span></h1>
+    </div>`,
+  'use-cases': `
+    <div class="layer" style="gap:56px">
+      <div data-beat="0"><div class="eyebrow">Real use cases · United States</div><h2 style="margin-top:18px">${words('Built for local businesses')}</h2></div>
+      <div class="tiles">
+        ${[
+          ['smile', 'Dental practices', 'Fill the schedule', 'Austin, TX', 1],
+          ['utensils', 'Restaurants', 'Book more tables', 'San Diego, CA', 1],
+          ['house', 'Real estate', 'Win seller leads', 'Scottsdale, AZ', 1],
+          ['scale', 'Law firms', 'More qualified cases', 'Columbus, OH', 2],
+          ['dumbbell', 'Gyms & studios', 'Sell more memberships', 'Charlotte, NC', 2],
+          ['paw-print', 'Vet clinics', 'More appointments', 'Portland, OR', 2],
+          ['shopping-bag', 'Online stores', 'Grow online sales', 'Charleston, SC', 2],
+          ['flame', 'Home services', 'More service calls', 'Denver, CO', 2],
+        ].map(([ic, name, win, city, beat], i) => `<div class="tile glass" data-beat="${beat}" style="transition-delay:${(i % 4) * 160}ms"><div class="ic">${icon(ic)}</div><strong>${name}</strong><span>${win}</span><small>${icon('map-pin')} ${city}</small></div>`).join('')}
+      </div>
+    </div>`,
+  results: `
+    <div class="layer" data-beat="0" data-out="1">
+      <div class="nos"><div class="no">${icon('x')} No more guessing</div><div class="no">${icon('x')} No more waiting weeks</div></div>
+      <h1>${words('Marketing that finally')} <span class="hot">${words('makes sense.')}</span></h1>
+    </div>
+    <div class="layer" data-beat="1" data-out="2">
+      <div class="checks">
+        ${[['check', 'Clear answers in minutes'], ['check', 'A step-by-step plan'], ['check', 'Marketing that’s ready to go']].map(([ic, t], i) => `<div class="check" style="transition:all .6s ${i * 0.5}s"><div class="ic">${icon(ic)}</div>${t}</div>`).join('')}
+      </div>
+    </div>
+    <div class="layer" data-beat="2">
+      <h1>${words('Get back to')}<br><span class="hot">${words('running your business.')}</span></h1>
+    </div>`,
+  cta: `
+    <div class="layer" data-beat="0" data-out="1">
+      <h1>${words('What’s holding your')}<br><span class="hot">${words('website back?')}</span></h1>
+    </div>
+    <div class="layer" data-beat="1" style="gap:46px">
+      <div class="eyebrow">Free · 15 minutes · No obligation</div>
+      <div class="cta-card glass">
+        <h2>Book your free 15-minute<br><span class="hot">marketing audit call</span></h2>
+        <div class="button">${icon('calendar')} Book my free call ${icon('arrow-right')}</div>
+      </div>
+      <div class="perks" data-beat="2">
+        <span>${icon('check')} Live audit of your website</span><span>${icon('check')} Your first 3 quick wins</span><span>${icon('check')} No cost, no pressure</span>
+      </div>
+      <div class="url grad" data-beat="3">www.aiscripto.com</div>
+    </div>`,
+}
+
+const params = new URLSearchParams(location.search)
+const id = params.get('scene') || 'hook'
+document.getElementById('stage').innerHTML = scenes[id] || `<h1>${id}</h1>`
+
+function typeLoop() {
+  const el = document.getElementById('typed')
+  if (!el) return
+  const queries = ['furnace repair near me', 'best dentist in austin', 'seafood restaurant san diego', 'personal injury lawyer columbus']
+  let q = 0, i = 0, del = false
+  setInterval(() => {
+    const word = queries[q % queries.length]
+    if (!del) { i += 1; if (i > word.length + 14) del = true }
+    else { i -= 2; if (i <= 0) { del = false; q += 1; i = 0 } }
+    el.textContent = word.slice(0, Math.max(0, Math.min(i, word.length)))
+  }, 55)
+}
+
+async function run() {
+  let starts = [0, 3.5, 7, 10]
+  try {
+    const timing = await (await fetch('/output/voice/timing.json', { cache: 'no-store' })).json()
+    const scene = timing.scenes.find((s) => s.id === id)
+    if (scene) starts = scene.sentences.map((s) => s.start)
+  } catch { /* fall back to fixed beats */ }
+  const lead = Number(params.get('lead') || 0.1)  // visuals land just before the words
+  const at = (beat) => Math.max(0, (starts[beat] ?? starts.at(-1) + 3 * (beat - starts.length + 1)) - lead) * 1000
+  let started = false
+  window.__startCard = () => {
+    if (started) return
+    started = true
+    document.querySelectorAll('[data-beat]').forEach((el) => {
+      setTimeout(() => el.classList.add('in'), at(Number(el.dataset.beat)) + 60)
+      if (el.dataset.out) setTimeout(() => el.classList.add('out'), at(Number(el.dataset.out)) - 250)
+    })
+    typeLoop()
+  }
+  window.__cardReady = true
+  // The recorder starts the card in sync with the narration; opened by hand, it starts itself.
+  if (!params.get('wait')) window.__startCard()
+}
+document.fonts.ready.then(run)
+</script>
+</body>
+</html>
