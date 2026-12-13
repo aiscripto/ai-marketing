@@ -23,8 +23,13 @@
     @keyframes demo-spot { 50% { border-color: #E8B6FF; } }
     #demo-wipe { position: absolute; inset: 0; background: linear-gradient(110deg, #17152B 0%, #3510B8 45%, #7B35FF 75%, #E8B6FF 100%); transform: translateX(-105%); transition: transform .5s cubic-bezier(.7,0,.3,1); }
     #demo-wipe.cover { transform: none; }
+    #demo-wipe .wipe-logo { position: absolute; left: 50%; top: 50%; height: 104px; transform: translate(-50%, -50%) scale(.86); opacity: 0; filter: drop-shadow(0 12px 40px rgb(123 53 255 / 70%)); transition: opacity .35s .18s, transform .6s .18s cubic-bezier(.2,.9,.2,1.15); }
+    #demo-wipe.cover .wipe-logo { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    #demo-wipe .wipe-shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 22%) 50%, transparent 65%); transform: translateX(-100%); }
+    #demo-wipe.cover .wipe-shine { animation: demo-shine 1.1s .25s ease-out forwards; }
+    @keyframes demo-shine { to { transform: translateX(100%); } }
     #demo-wipe.gone { transform: translateX(105%); }
-    #demo-wipe.instant { transition: none; }
+    #demo-wipe.instant, #demo-wipe.instant .wipe-logo { transition: none; }
     body.demo-zoomable { transition: transform 1s cubic-bezier(.45,0,.2,1); transform-origin: 0 0; }
   `
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.8 L14.6 20.4 L11.7 14 L18 14 Z" fill="#17152B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
@@ -37,7 +42,7 @@
     const style = document.createElement('style'); style.textContent = css
     document.documentElement.appendChild(style)
     layer = document.createElement('div'); layer.id = 'demo-layer'
-    layer.innerHTML = `<div id="demo-wipe"></div><div id="demo-callout"><div class="bar"></div><div class="body"><strong></strong><small></small></div></div><div id="demo-cursor"><div class="halo"></div>${ARROW}</div>`
+    layer.innerHTML = `<div id="demo-wipe"><div class="wipe-shine"></div><img class="wipe-logo" src="/brand/aiscripto-dark.png" alt=""></div><div id="demo-callout"><div class="bar"></div><div class="body"><strong></strong><small></small></div></div><div id="demo-cursor"><div class="halo"></div>${ARROW}</div>`
     document.documentElement.appendChild(layer)
     cursor = layer.querySelector('#demo-cursor'); callout = layer.querySelector('#demo-callout'); wipe = layer.querySelector('#demo-wipe')
     if (location.pathname.startsWith('/studio/')) cursor.style.display = 'none'
@@ -108,7 +113,7 @@
         await sleep(16)
       }
     },
-    async cover() { mount(); wipe.classList.remove('instant', 'gone'); await sleep(20); wipe.classList.add('cover'); sessionStorage.setItem('demo-wipe', 'cover'); await sleep(520) },
+    async cover() { mount(); wipe.classList.remove('instant', 'gone'); await sleep(20); wipe.classList.add('cover'); sessionStorage.setItem('demo-wipe', 'cover'); await sleep(700) },
     async reveal() { mount(); wipe.classList.remove('instant'); await sleep(20); wipe.classList.add('gone'); wipe.classList.remove('cover'); sessionStorage.removeItem('demo-wipe'); await sleep(520); wipe.classList.add('instant'); wipe.classList.remove('gone') },
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount()

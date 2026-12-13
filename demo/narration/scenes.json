@@ -3,6 +3,13 @@
   "speed": 1.0,
   "scenes": [
     {
+      "id": "open",
+      "kind": "card",
+      "label": "Branded opening",
+      "duration": 4.2,
+      "voiceover": []
+    },
+    {
       "id": "hook",
       "kind": "card",
       "label": "Hook",
@@ -30,7 +37,10 @@
       "id": "dashboard",
       "kind": "app",
       "label": "Command center",
-      "lowerThird": ["Your marketing command center", "Every client, audit and report in one place"],
+      "lowerThird": [
+        "Your marketing command center",
+        "Every client, audit and report in one place"
+      ],
       "voiceover": [
         "This is your command center.",
         "Every client, every audit, and every report, in one place.",
@@ -41,7 +51,10 @@
       "id": "start-audit",
       "kind": "app",
       "label": "Feature 1",
-      "lowerThird": ["Feature 1 · Five-agent website audit", "One click, five AI specialists"],
+      "lowerThird": [
+        "Feature 1 \u00b7 Five-agent website audit",
+        "One click, five AI specialists"
+      ],
       "voiceover": [
         "Let's audit Peak Comfort Heating and Air in Denver.",
         "Pick the project, and the website and competitors fill in for you.",
@@ -52,7 +65,10 @@
       "id": "live-audit",
       "kind": "app",
       "label": "Feature 1 live",
-      "lowerThird": ["Watch the AI work, live", "Content · Conversion · Competitors · SEO · Brand"],
+      "lowerThird": [
+        "Watch the AI work, live",
+        "Content \u00b7 Conversion \u00b7 Competitors \u00b7 SEO \u00b7 Brand"
+      ],
       "voiceover": [
         "Now five AI specialists go to work at the same time.",
         "They read every page, test the phone buttons and forms on mobile, check what Google sees, and compare your offers with the competition.",
@@ -63,7 +79,10 @@
       "id": "scorecard",
       "kind": "app",
       "label": "Feature 2",
-      "lowerThird": ["Feature 2 · One clear score", "Weighted across six marketing categories"],
+      "lowerThird": [
+        "Feature 2 \u00b7 One clear score",
+        "Weighted across six marketing categories"
+      ],
       "voiceover": [
         "A few minutes later, you get one clear score out of one hundred, and exactly where you're losing customers.",
         "Like this. Mobile visitors can't tap to call.",
@@ -74,7 +93,10 @@
       "id": "fixes",
       "kind": "app",
       "label": "Feature 2 plan",
-      "lowerThird": ["Prioritized action plan", "Know exactly what to fix first"],
+      "lowerThird": [
+        "Prioritized action plan",
+        "Know exactly what to fix first"
+      ],
       "voiceover": [
         "Every recommendation is ranked by priority, so you always know what to fix first, and what can wait."
       ]
@@ -83,7 +105,10 @@
       "id": "report",
       "kind": "app",
       "label": "Feature 3",
-      "lowerThird": ["Feature 3 · Client-ready reports", "Branded PDF in one click"],
+      "lowerThird": [
+        "Feature 3 \u00b7 Client-ready reports",
+        "Branded PDF in one click"
+      ],
       "voiceover": [
         "Need to share it with your team, or your boss?",
         "One click turns it into a polished, branded report, ready to download as a PDF."
@@ -93,7 +118,10 @@
       "id": "seo",
       "kind": "app",
       "label": "Feature 4",
-      "lowerThird": ["Feature 4 · Local SEO opportunities", "The searches your customers actually type"],
+      "lowerThird": [
+        "Feature 4 \u00b7 Local SEO opportunities",
+        "The searches your customers actually type"
+      ],
       "voiceover": [
         "The local SEO report shows the searches your customers actually type, like furnace repair Denver.",
         "Plus the quick wins that move you up in Google."
@@ -103,7 +131,10 @@
       "id": "competitors",
       "kind": "app",
       "label": "Feature 5",
-      "lowerThird": ["Feature 5 · Competitor intelligence", "See exactly where you can win"],
+      "lowerThird": [
+        "Feature 5 \u00b7 Competitor intelligence",
+        "See exactly where you can win"
+      ],
       "voiceover": [
         "Competitor intelligence lines you up, side by side, against the businesses you're losing to.",
         "And it shows you exactly where you can win."
@@ -113,7 +144,10 @@
       "id": "content",
       "kind": "app",
       "label": "Feature 6",
-      "lowerThird": ["Feature 6 · 30-day content calendar", "Written in your brand voice"],
+      "lowerThird": [
+        "Feature 6 \u00b7 30-day content calendar",
+        "Written in your brand voice"
+      ],
       "voiceover": [
         "Then it creates the marketing for you.",
         "A full month of social media posts, written in your brand voice, and ready to edit."
@@ -123,7 +157,10 @@
       "id": "emails",
       "kind": "app",
       "label": "Feature 7",
-      "lowerThird": ["Feature 7 · Email campaigns", "Turn one-time buyers into repeat customers"],
+      "lowerThird": [
+        "Feature 7 \u00b7 Email campaigns",
+        "Turn one-time buyers into repeat customers"
+      ],
       "voiceover": [
         "Plus email campaigns that turn one-time buyers into loyal, repeat customers."
       ]
@@ -132,7 +169,10 @@
       "id": "tools",
       "kind": "app",
       "label": "All tools",
-      "lowerThird": ["15 AI marketing workflows", "Ads · Landing pages · Launches · Proposals"],
+      "lowerThird": [
+        "15 AI marketing workflows",
+        "Ads \u00b7 Landing pages \u00b7 Launches \u00b7 Proposals"
+      ],
       "voiceover": [
         "And that's just the start.",
         "Fifteen marketing tools, including ad campaigns, landing page reviews, launch plans, and client proposals."

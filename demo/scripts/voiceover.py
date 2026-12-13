@@ -79,6 +79,8 @@ def main():
             gap = SENTENCE_GAP if i < len(scene['voiceover']) - 1 else TAIL
             chunks.append(np.zeros(int(sr * gap), dtype=np.float32))
             cursor += gap
+        if not chunks:  # silent scene (e.g. the logo opening): just hold for its duration
+            chunks.append(np.zeros(int(sr * scene.get('duration', 3.0)), dtype=np.float32))
         wav = np.concatenate(chunks)
         peak = float(np.max(np.abs(wav))) or 1.0
         wav = wav / peak * 0.89  # about -1 dBFS peak

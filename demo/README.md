@@ -125,3 +125,9 @@ ffmpeg -ss <trim> -i output/raw/walkthrough.webm -i output/mix.wav -map 0:v -map
 
 ### Optional: Remotion
 `remotion/` contains a small Remotion project with the intro, feature caption, and CTA as React components in the same brand style, for teams who prefer editing in code. It isn't needed for the pipeline above. See `remotion/README.md`.
+
+## Opening, transitions and thumbnails
+
+- The video opens on a branded poster frame (headline + 58/100 score) that cuts into an AIScripto logo sting (`studio/card.html?scene=open`).
+- Every screen change uses a purple wipe that carries the AIScripto logo (`studio/overlay.js`).
+- `scripts/thumbnails.mjs` renders three thumbnail designs to `output/thumbnails/` (1920x1080 and 1280x720). Thumbnail 1 is embedded as the MP4 cover art by `assemble.py`.

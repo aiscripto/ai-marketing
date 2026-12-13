@@ -30,7 +30,7 @@ SR = 44100
 
 MUSIC_LEVEL = 0.42    # music level while nobody is speaking (energetic but not overpowering)
 DUCK_LEVEL = 0.16     # music level under the voice
-SFX_LEVEL = {'click': 0.35, 'whoosh': 0.45, 'pop': 0.35, 'ding': 0.4, 'impact': 0.55}
+SFX_LEVEL = {'riser': 0.35, 'click': 0.35, 'whoosh': 0.45, 'pop': 0.35, 'ding': 0.4, 'impact': 0.55}
 
 
 def load(path, channels=2):
@@ -174,6 +174,14 @@ def main():
            '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-movflags', '+faststart',
            '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', args.out]
     subprocess.run(cmd, check=True)
+
+    # Embed thumbnail #1 as the cover art players and file browsers show before playback.
+    cover = os.path.join(OUT, 'thumbnails', 'thumbnail-1-1280x720.png')
+    if os.path.exists(cover):
+        tmp_out = args.out + '.tmp.mp4'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', args.out, '-i', cover, '-map', '0', '-map', '1',
+                        '-c', 'copy', '-c:v:1', 'png', '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', tmp_out], check=True)
+        os.replace(tmp_out, args.out)
     print(f'\nFinal video: {args.out} ({length:.1f}s)\nCaptions:    {srt_path}')
 
 

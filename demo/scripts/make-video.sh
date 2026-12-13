@@ -16,4 +16,5 @@ sleep 1
 node "$DEMO/scripts/record.mjs" --base="http://localhost:$PORT"
 LENGTH=$(node -e "console.log(Math.ceil(require('$DEMO/output/timeline.json').total + 5))")
 "$PY" "$DEMO/scripts/music.py" --seconds "$LENGTH"
+node "$DEMO/scripts/thumbnails.mjs" --base="http://localhost:$PORT"
 "$PY" "$DEMO/scripts/assemble.py" ${MUSIC:+--music "$MUSIC"}

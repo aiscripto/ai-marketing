@@ -83,6 +83,32 @@
   .perks span { display: flex; gap: 12px; align-items: center; }
   .perks .i { color: var(--green); }
   .url { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; }
+
+  /* opening sting: first frame doubles as the poster */
+  .open-poster { transition: all .7s cubic-bezier(.7,0,.3,1); }
+  .open-poster.gone { opacity: 0; transform: scale(1.12); filter: blur(14px); }
+  .open-poster .logo { height: 86px; }
+  .open-poster h1 { font-size: 132px; }
+  .open-poster .sub { font-size: 34px; font-weight: 600; color: rgb(255 255 255 / 80%); display: flex; gap: 18px; align-items: center; }
+  .open-poster .sub b { color: #fff; background: linear-gradient(92deg, #7B35FF, #C04CF0); padding: 8px 20px; border-radius: 40px; }
+  .open-poster .score { position: absolute; right: 120px; top: 110px; width: 230px; height: 230px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#FB7185 0 58%, rgb(255 255 255 / 10%) 58% 100%); box-shadow: 0 0 80px rgb(251 113 133 / 35%); animation: slowzoom 6s linear both; }
+  .open-poster .score div { width: 186px; height: 186px; border-radius: 50%; background: #120E2E; display: grid; place-items: center; font-size: 76px; font-weight: 800; line-height: 1; }
+  .open-poster .score small { display: block; font-size: 22px; color: rgb(255 255 255 / 60%); font-weight: 600; }
+  @keyframes slowzoom { from { transform: rotate(-8deg) scale(.96); } to { transform: rotate(-4deg) scale(1.02); } }
+  .sting { opacity: 0; }
+  .sting.in { opacity: 1; }
+  .sting .logo { height: 150px; opacity: 0; transform: scale(.6); filter: blur(20px) drop-shadow(0 10px 60px rgb(123 53 255 / 80%)); transition: all .9s cubic-bezier(.2,.9,.2,1.2); }
+  .sting.in .logo { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 10px 60px rgb(123 53 255 / 80%)); }
+  .sting .flash { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: radial-gradient(circle, #fff, rgb(232 182 255 / 60%) 40%, transparent 70%); opacity: 0; }
+  .sting.in .flash { animation: flash 1s ease-out forwards; }
+  @keyframes flash { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(60); } }
+  .sting .shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 28%) 50%, transparent 60%); transform: translateX(-100%); }
+  .sting.in .shine { animation: demo-shine 1.2s .5s ease-out forwards; }
+  @keyframes demo-shine { to { transform: translateX(100%); } }
+  .sting .tag { font-size: 40px; font-weight: 700; letter-spacing: .02em; opacity: 0; transform: translateY(20px); transition: all .7s .55s; }
+  .sting.in .tag { opacity: 1; transform: none; }
+  .sting .line { width: 0; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #E8B6FF, #7B35FF); transition: width .8s .45s cubic-bezier(.2,.9,.2,1); }
+  .sting.in .line { width: 420px; }
 </style>
 </head>
 <body>
@@ -94,6 +120,20 @@ const icon = (name) => `<svg class="i" viewBox="0 0 24 24">${ICONS[name] || ''}<
 const words = (text) => text.split(' ').map((w, i) => `<span class="word" style="transition-delay:${i * 70}ms">${w}</span>`).join(' ')
 
 const scenes = {
+  open: `
+    <div class="layer open-poster" id="poster">
+      <img class="logo" src="/brand/aiscripto-dark.png" alt="AIScripto">
+      <h1>Is your website<br><span class="hot">losing customers?</span></h1>
+      <div class="sub">Watch <b>5 AI agents</b> audit a business in 3 minutes</div>
+      <div class="score"><div><span>58<small>/100</small></span></div></div>
+    </div>
+    <div class="layer sting" id="sting">
+      <div class="flash"></div>
+      <img class="logo" src="/brand/aiscripto-dark.png" alt="AIScripto">
+      <div class="line"></div>
+      <div class="tag grad">AI Marketing Suite</div>
+      <div class="shine"></div>
+    </div>`,
   hook: `
     <div class="layer" data-beat="0" data-out="1">
       <div class="eyebrow">Right now, near you</div>
@@ -205,6 +245,10 @@ async function run() {
       if (el.dataset.out) setTimeout(() => el.classList.add('out'), at(Number(el.dataset.out)) - 250)
     })
     typeLoop()
+    if (id === 'open') {
+      setTimeout(() => document.getElementById('poster').classList.add('gone'), 1300)
+      setTimeout(() => document.getElementById('sting').classList.add('in'), 1650)
+    }
   }
   window.__cardReady = true
   // The recorder starts the card in sync with the narration; opened by hand, it starts itself.

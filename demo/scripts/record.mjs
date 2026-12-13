@@ -102,13 +102,16 @@ async function main() {
   const card = (id) => async () => { await go(`/studio/card.html?scene=${id}&wait=1`, '.stage .layer'); await page.waitForFunction(() => window.__cardReady) }
 
   const actions = {
-    hook: async () => {
-      await page.goto(`${BASE}/studio/card.html?scene=hook&wait=1`)
+    open: async () => {
+      await page.goto(`${BASE}/studio/card.html?scene=open&wait=1`)
       await page.locator('.stage .layer').first().waitFor()
       await page.waitForFunction(() => window.__cardReady)
       sceneStart()
       await page.evaluate(() => window.__startCard())
+      sfx('riser', 0.2)
+      sfx('impact', 1.65)
     },
+    hook: card('hook'),
     intro: async () => { await card('intro')(); sfx('impact', 0.1) },
     dashboard: async ({ cue }) => {
       await go('/app', '.stat-grid')
@@ -273,7 +276,7 @@ async function main() {
     // The scene clock starts when its first frame is on screen: go() starts it as the
     // wipe reveals the new page; scenes that continue on the same page start at once.
     sceneStart = markStart
-    if (!['hook', 'intro', 'emails', 'competitors', 'use-cases', 'results', 'cta'].includes(scene.id)) markStart()
+    if (!['open', 'hook', 'intro', 'emails', 'competitors', 'use-cases', 'results', 'cta'].includes(scene.id)) markStart()
     try {
       await actions[scene.id]({ cue })
     } catch (error) {

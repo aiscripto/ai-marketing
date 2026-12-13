@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail</title>
+<style>
+  @font-face { font-family: 'Jakarta'; src: url('/studio/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; font-family: 'Jakarta', 'Inter', sans-serif; color: #fff; background: #0E0B24; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(1100px 900px at -5% -10%, #633BFA 0%, transparent 60%),
+      radial-gradient(1000px 900px at 110% 115%, #7B35FF 0%, transparent 60%),
+      radial-gradient(700px 600px at 70% 20%, rgb(224 64 160 / 45%) 0%, transparent 65%), #0E0B24; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px); background-size: 80px 80px; }
+  .logo { position: absolute; left: 90px; top: 74px; height: 78px; filter: drop-shadow(0 8px 30px rgb(123 53 255 / 70%)); }
+  .copy { position: absolute; left: 90px; top: 230px; width: 960px; }
+  h1 { font-size: 150px; line-height: .98; font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; text-shadow: 0 10px 40px rgb(0 0 0 / 45%); }
+  .hot { background: linear-gradient(92deg, #FFB4E6, #C7A8FF 55%, #8EC5FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .warn { color: #FFD166; }
+  .pill { display: inline-flex; gap: 14px; align-items: center; margin-top: 44px; font-size: 40px; font-weight: 800; padding: 20px 38px; border-radius: 70px; background: linear-gradient(92deg, #7B35FF, #C04CF0); box-shadow: 0 20px 50px rgb(123 53 255 / 55%); }
+  .shot { position: absolute; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 100px rgb(0 0 0 / 55%), 0 0 0 6px rgb(255 255 255 / 85%); }
+  .shot img { display: block; width: 100%; }
+  .arrow { position: absolute; font-size: 200px; line-height: 1; color: #FB7185; filter: drop-shadow(0 10px 30px rgb(251 113 133 / 60%)); font-weight: 800; }
+  .badge { position: absolute; font-size: 44px; font-weight: 800; padding: 16px 32px; border-radius: 20px; transform: rotate(-4deg); box-shadow: 0 20px 50px rgb(0 0 0 / 45%); }
+  .ring { position: absolute; right: 150px; top: 170px; width: 520px; height: 520px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#FB7185 0 58%, rgb(255 255 255 / 12%) 58% 100%); box-shadow: 0 0 120px rgb(251 113 133 / 40%); transform: rotate(-6deg); }
+  .ring > div { width: 420px; height: 420px; border-radius: 50%; background: #140F33; display: grid; place-items: center; text-align: center; }
+  .ring b { font-size: 210px; line-height: .9; font-weight: 800; letter-spacing: -0.05em; }
+  .ring small { display: block; font-size: 44px; color: rgb(255 255 255 / 65%); font-weight: 700; }
+  .issue { position: absolute; font-size: 40px; font-weight: 800; padding: 18px 30px; border-radius: 20px; background: #fff; color: #17152B; box-shadow: 0 24px 60px rgb(0 0 0 / 50%); display: flex; gap: 14px; align-items: center; }
+  .issue i { font-style: normal; color: #E11D48; }
+  .agents { position: absolute; right: 110px; top: 150px; display: flex; flex-direction: column; gap: 22px; transform: rotate(-3deg); }
+  .agent { width: 700px; display: flex; align-items: center; gap: 24px; padding: 24px 32px; border-radius: 26px; background: #fff; color: #17152B; font-size: 40px; font-weight: 800; box-shadow: 0 24px 60px rgb(0 0 0 / 45%); }
+  .agent .ok { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, #633BFA, #7B35FF); color: #fff; font-size: 38px; }
+  .agent em { margin-left: auto; font-style: normal; color: #633BFA; }
+  .crop { position: absolute; overflow: hidden; border-radius: 28px; box-shadow: 0 40px 100px rgb(0 0 0 / 55%), 0 0 0 6px rgb(255 255 255 / 85%); background: #fff; }
+  .crop img { display: block; }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<img class="logo" src="/brand/aiscripto-dark.png" alt="AIScripto">
+<div id="root"></div>
+<script>
+const v = new URLSearchParams(location.search).get('v') || '1'
+const designs = {
+  // 1 · Loss aversion: the score
+  1: `<div class="copy"><h1>Losing<br><span class="hot">customers?</span></h1><div class="pill">Free AI website audit · 3 min</div></div>
+      <div class="ring"><div><span><b>58</b><small>/100</small></span></div></div>
+      <div class="issue" style="right:470px; top:700px; transform:rotate(-4deg)"><i>✕</i> No tap-to-call</div>
+      <div class="issue" style="right:110px; top:800px; transform:rotate(3deg)"><i>✕</i> Page 2 on Google</div>`,
+  // 2 · Curiosity: five agents, live
+  2: `<div class="copy" style="width:900px"><h1>5 AI agents.<br><span class="hot">3 minutes.</span></h1><div class="pill">Watch it audit a real website</div></div>
+      <div class="agents">${[['Content', 62], ['Conversion', 48], ['Competitors', 60], ['Technical SEO', 55], ['Brand & Growth', 64]].map(([n, sc]) => `<div class="agent"><span class="ok">✓</span>${n}<em>${sc}</em></div>`).join('')}</div>`,
+  // 3 · Competition: why they win
+  3: `<div class="copy" style="width:880px"><h1>Why they<br><span class="warn">win</span><br><span class="hot">(and you don't)</span></h1></div>
+      <div class="crop" style="right:100px; top:190px; width:860px; height:640px; transform:rotate(2.5deg)"><img src="/output/thumbs/competitors.png" style="height:640px"></div>`,
+}
+document.getElementById('root').innerHTML = designs[v]
+</script>
+</body>
+</html>
