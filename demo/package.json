@@ -1,0 +1,13 @@
+{
+  "name": "ai-marketing-suite-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node mock-api/server.mjs",
+    "record": "node scripts/record.mjs",
+    "video": "bash scripts/make-video.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

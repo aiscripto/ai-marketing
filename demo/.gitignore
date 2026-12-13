@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+models/*.onnx
+models/*.bin
+output/
+remotion/node_modules/
+remotion/out/
+__pycache__/

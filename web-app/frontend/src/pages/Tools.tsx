@@ -174,6 +174,9 @@ function Markdown({ content }: { content: string }) {
   return <div className="markdown-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>
 }
 
+// The month grid labels start on Monday, so weeks must start on Monday too.
+const weekOptions = { weekStartsOn: 1 as const }
+
 type CalendarRow = { calendar: ContentCalendar; item: ContentItem };
 
 export function ContentCalendarPage() {
@@ -225,10 +228,10 @@ export function ContentCalendarPage() {
     onError: (cause: any) => setError(cause?.response?.data?.error || 'This post could not be regenerated. Check the AI provider configuration.'),
   })
 
-  const days = mode === 'week' ? eachDayOfInterval({ start: startOfWeek(month), end: endOfWeek(month) }) : eachDayOfInterval({ start: startOfWeek(startOfMonth(month)), end: endOfWeek(endOfMonth(month)) })
+  const days = mode === 'week' ? eachDayOfInterval({ start: startOfWeek(month, weekOptions), end: endOfWeek(month, weekOptions) }) : eachDayOfInterval({ start: startOfWeek(startOfMonth(month), weekOptions), end: endOfWeek(endOfMonth(month), weekOptions) })
   const filteredRows = visible.filter(({ item }) => {
     const date = new Date(item.date)
-    return mode === 'list' || (mode === 'week' ? isWithinInterval(date, { start: startOfWeek(month), end: endOfWeek(month) }) : isSameMonth(date, month))
+    return mode === 'list' || (mode === 'week' ? isWithinInterval(date, { start: startOfWeek(month, weekOptions), end: endOfWeek(month, weekOptions) }) : isSameMonth(date, month))
   })
   const tasks = calendarsQuery.data || []
   const setDraftField = (key: keyof ContentItem) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setDraft((current) => ({ ...current, [key]: event.target.value }))
